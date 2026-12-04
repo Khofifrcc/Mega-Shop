@@ -382,6 +382,27 @@ class _LoginRegisterPageState extends State<LoginRegisterPage> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: _SocialButton(
+                      label: 'Tiktok',
+                      icon: Image.network(
+                        'https://cdn-icons-png.flaticon.com/512/300/300221.png',
+                        width: 20,
+                        height: 20,
+                        fit: BoxFit.contain,
+                        errorBuilder: (context, error, stackTrace) => Text(
+                          'G',
+                          style: AppTextStyles.productName.copyWith(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w900,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                      ),
+                      onTap: signInWithGoogle,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _SocialButton(
                       label: 'Apple',
                       icon: Image.network(
                         'https://cdn-icons-png.flaticon.com/512/0/747.png',

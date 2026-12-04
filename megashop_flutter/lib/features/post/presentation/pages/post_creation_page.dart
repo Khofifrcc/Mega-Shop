@@ -112,7 +112,8 @@ class _PostCreationPageState extends State<PostCreationPage> {
 
       if (_mediaType == 'Photo') {
         for (var image in _selectedImages) {
-          final fileName = '$folder/${user.uid}/${DateTime.now().millisecondsSinceEpoch}_${image.name}';
+          final fileName =
+              '$folder/${user.uid}/${DateTime.now().millisecondsSinceEpoch}_${image.name}';
           final ref = FirebaseStorage.instance.ref().child(fileName);
 
           if (kIsWeb) {
@@ -129,7 +130,8 @@ class _PostCreationPageState extends State<PostCreationPage> {
           heroImageUrl = allImageUrls.first;
         }
       } else {
-        final fileName = '$folder/${user.uid}/${DateTime.now().millisecondsSinceEpoch}.mp4';
+        final fileName =
+            '$folder/${user.uid}/${DateTime.now().millisecondsSinceEpoch}.mp4';
         final ref = FirebaseStorage.instance.ref().child(fileName);
 
         if (kIsWeb) {
@@ -312,9 +314,11 @@ class _PostCreationPageState extends State<PostCreationPage> {
                           decoration: BoxDecoration(
                             color: AppColors.primarySurface,
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: AppColors.primary, width: 1.5),
+                            border: Border.all(
+                                color: AppColors.primary, width: 1.5),
                           ),
-                          child: const Icon(Icons.add_photo_alternate_outlined, color: AppColors.primary, size: 32),
+                          child: const Icon(Icons.add_photo_alternate_outlined,
+                              color: AppColors.primary, size: 32),
                         ),
                       );
                     }
@@ -323,7 +327,9 @@ class _PostCreationPageState extends State<PostCreationPage> {
                       children: [
                         Container(
                           width: 140,
-                          margin: EdgeInsets.only(right: index == _selectedImages.length - 1 ? 0 : 8),
+                          margin: EdgeInsets.only(
+                              right:
+                                  index == _selectedImages.length - 1 ? 0 : 8),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(color: AppColors.divider),
@@ -331,8 +337,10 @@ class _PostCreationPageState extends State<PostCreationPage> {
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(16),
                             child: kIsWeb
-                                ? Image.network(image.path, fit: BoxFit.cover, height: 140, width: 140)
-                                : Image.file(File(image.path), fit: BoxFit.cover, height: 140, width: 140),
+                                ? Image.network(image.path,
+                                    fit: BoxFit.cover, height: 140, width: 140)
+                                : Image.file(File(image.path),
+                                    fit: BoxFit.cover, height: 140, width: 140),
                           ),
                         ),
                         Positioned(
@@ -350,7 +358,8 @@ class _PostCreationPageState extends State<PostCreationPage> {
                                 color: Colors.black54,
                                 shape: BoxShape.circle,
                               ),
-                              child: const Icon(Icons.close, color: Colors.white, size: 16),
+                              child: const Icon(Icons.close,
+                                  color: Colors.white, size: 16),
                             ),
                           ),
                         ),
@@ -371,9 +380,12 @@ class _PostCreationPageState extends State<PostCreationPage> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.video_file_rounded, color: AppColors.primary, size: 54),
+                    const Icon(Icons.video_file_rounded,
+                        color: AppColors.primary, size: 54),
                     const SizedBox(height: 12),
-                    Text('Video selected', style: AppTextStyles.sectionTitle.copyWith(fontSize: 17)),
+                    Text('Video selected',
+                        style:
+                            AppTextStyles.sectionTitle.copyWith(fontSize: 17)),
                   ],
                 ),
               )
@@ -392,18 +404,25 @@ class _PostCreationPageState extends State<PostCreationPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(
-                        _mediaType == 'Photo' ? Icons.add_photo_alternate_outlined : Icons.video_call_outlined,
+                        _mediaType == 'Photo'
+                            ? Icons.add_photo_alternate_outlined
+                            : Icons.video_call_outlined,
                         color: AppColors.primary,
                         size: 42,
                       ),
                       const SizedBox(height: 14),
                       Text(
-                        _mediaType == 'Photo' ? 'Upload Product Photos' : 'Upload Reels Video',
-                        style: AppTextStyles.sectionTitle.copyWith(fontSize: 17),
+                        _mediaType == 'Photo'
+                            ? 'Upload Product Photos'
+                            : 'Upload Reels Video',
+                        style:
+                            AppTextStyles.sectionTitle.copyWith(fontSize: 17),
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        _mediaType == 'Photo' ? 'Tap to select images from gallery' : 'Tap to select an MP4 video clip',
+                        _mediaType == 'Photo'
+                            ? 'Tap to select images from gallery'
+                            : 'Tap to select an MP4 video clip',
                         style: AppTextStyles.brandName,
                       ),
                     ],
@@ -443,7 +462,8 @@ class _PostCreationPageState extends State<PostCreationPage> {
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.category_outlined, color: AppColors.iconMuted, size: 20),
+                    const Icon(Icons.category_outlined,
+                        color: AppColors.iconMuted, size: 20),
                     const SizedBox(width: 12),
                     Expanded(
                       child: DropdownButtonHideUnderline(
@@ -452,7 +472,8 @@ class _PostCreationPageState extends State<PostCreationPage> {
                           isExpanded: true,
                           dropdownColor: AppColors.surface,
                           style: AppTextStyles.brandName.copyWith(fontSize: 14),
-                          icon: const Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.iconMuted),
+                          icon: const Icon(Icons.keyboard_arrow_down_rounded,
+                              color: AppColors.iconMuted),
                           items: _categories.map((cat) {
                             return DropdownMenuItem<String>(
                               value: cat,

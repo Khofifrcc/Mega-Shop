@@ -284,7 +284,8 @@ class _ProfilePageState extends State<ProfilePage>
           PopupMenuButton<String>(
             icon: const Icon(Icons.menu_rounded, color: AppColors.primary),
             color: AppColors.surface,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             position: PopupMenuPosition.under,
             onSelected: (value) async {
               if (value == 'store-orders') {
@@ -294,7 +295,8 @@ class _ProfilePageState extends State<ProfilePage>
               } else if (value == 'logout') {
                 await FirebaseAuth.instance.signOut();
                 if (context.mounted) {
-                  Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
+                  Navigator.pushNamedAndRemoveUntil(
+                      context, '/login', (route) => false);
                 }
               }
             },
@@ -303,7 +305,8 @@ class _ProfilePageState extends State<ProfilePage>
                 value: 'store-orders',
                 child: Row(
                   children: [
-                    const Icon(Icons.storefront_rounded, color: AppColors.textPrimary, size: 20),
+                    const Icon(Icons.storefront_rounded,
+                        color: AppColors.textPrimary, size: 20),
                     const SizedBox(width: 12),
                     Text('Store Orders', style: AppTextStyles.productName),
                   ],
@@ -313,7 +316,8 @@ class _ProfilePageState extends State<ProfilePage>
                 value: 'order-history',
                 child: Row(
                   children: [
-                    const Icon(CupertinoIcons.doc_text, color: AppColors.textPrimary, size: 20),
+                    const Icon(CupertinoIcons.doc_text,
+                        color: AppColors.textPrimary, size: 20),
                     const SizedBox(width: 12),
                     Text('My Orders', style: AppTextStyles.productName),
                   ],
@@ -324,9 +328,12 @@ class _ProfilePageState extends State<ProfilePage>
                 value: 'logout',
                 child: Row(
                   children: [
-                    const Icon(CupertinoIcons.square_arrow_right, color: AppColors.badgeSale, size: 20),
+                    const Icon(CupertinoIcons.square_arrow_right,
+                        color: AppColors.badgeSale, size: 20),
                     const SizedBox(width: 12),
-                    Text('Sign out', style: AppTextStyles.productName.copyWith(color: AppColors.badgeSale)),
+                    Text('Sign out',
+                        style: AppTextStyles.productName
+                            .copyWith(color: AppColors.badgeSale)),
                   ],
                 ),
               ),
@@ -387,7 +394,7 @@ class _ProfilePageState extends State<ProfilePage>
         ),
       ),
       bottomNavigationBar: MegaBottomNav(
-        currentIndex: 4,
+        currentIndex: 5,
         onTap: (i) {
           switch (i) {
             case 0:
@@ -397,9 +404,12 @@ class _ProfilePageState extends State<ProfilePage>
               Navigator.pushReplacementNamed(context, '/reels');
               break;
             case 2:
-              Navigator.pushReplacementNamed(context, '/post');
+              Navigator.pushReplacementNamed(context, '/aldiklarim');
               break;
             case 3:
+              Navigator.pushReplacementNamed(context, '/post');
+              break;
+            case 4:
               Navigator.pushNamed(context, '/cart');
               break;
           }

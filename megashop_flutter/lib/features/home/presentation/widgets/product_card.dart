@@ -186,7 +186,8 @@ class _ProductImage extends StatelessWidget {
                   fit: BoxFit.cover,
                   width: double.infinity,
                   height: double.infinity,
-                  memCacheWidth: 400, // Optimize memory decode for grid thumbnails
+                  memCacheWidth:
+                      400, // Optimize memory decode for grid thumbnails
                   placeholder: (context, url) => Container(
                     color: AppColors.primarySurface,
                   ),
@@ -405,7 +406,7 @@ class _ActionButtons extends StatelessWidget {
               onPressed: onBuyNow,
               style: ElevatedButton.styleFrom(
                 padding: EdgeInsets.zero,
-                backgroundColor: AppColors.accent,
+                backgroundColor: const Color.fromARGB(255, 35, 245, 56),
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(24),

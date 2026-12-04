@@ -61,15 +61,17 @@ class _ReelsPageState extends State<ReelsPage> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     _currentIndex = widget.initialIndex;
     _pageController = PageController(initialPage: _currentIndex);
-    
-    var query = FirebaseFirestore.instance.collection('reels').orderBy('createdAt', descending: true);
-    
+
+    var query = FirebaseFirestore.instance
+        .collection('reels')
+        .orderBy('createdAt', descending: true);
+
     if (widget.initialUserId != null) {
       query = FirebaseFirestore.instance
           .collection('reels')
           .where('ownerId', isEqualTo: widget.initialUserId);
     }
-    
+
     _reelsStream = query.snapshots();
 
     // Initialize mock comments for each reel
@@ -165,25 +167,25 @@ class _ReelsPageState extends State<ReelsPage> with WidgetsBindingObserver {
 
               // Convert Firestore documents to Reel objects
               final firestoreReels = docs.map((doc) {
-                      final data = doc.data() as Map<String, dynamic>;
+                final data = doc.data() as Map<String, dynamic>;
 
-                      return Reel(
-                        id: doc.id,
-                        ownerId: data['ownerId'] ?? '',
-                        username: data['username'] ?? '@seller',
-                        userAvatar: data['userAvatar'] ?? '',
-                        caption: data['caption'] ?? '',
-                        productName: data['productName'] ?? 'Product',
-                        price: (data['price'] ?? 0).toDouble(),
-                        originalPrice: data['originalPrice'] == null
-                            ? null
-                            : (data['originalPrice']).toDouble(),
-                        imageUrl: data['imageUrl'] ?? '',
-                        videoUrl: data['videoUrl'] ?? '',
-                        likeCount: data['likeCount'] ?? 0,
-                        commentCount: data['commentCount'] ?? 0,
-                      );
-                    }).toList();
+                return Reel(
+                  id: doc.id,
+                  ownerId: data['ownerId'] ?? '',
+                  username: data['username'] ?? '@seller',
+                  userAvatar: data['userAvatar'] ?? '',
+                  caption: data['caption'] ?? '',
+                  productName: data['productName'] ?? 'Product',
+                  price: (data['price'] ?? 0).toDouble(),
+                  originalPrice: data['originalPrice'] == null
+                      ? null
+                      : (data['originalPrice']).toDouble(),
+                  imageUrl: data['imageUrl'] ?? '',
+                  videoUrl: data['videoUrl'] ?? '',
+                  likeCount: data['likeCount'] ?? 0,
+                  commentCount: data['commentCount'] ?? 0,
+                );
+              }).toList();
 
               // Fallback to local mock reels if Firestore has no reels uploaded or has error/is empty
               final displayReels =
@@ -275,7 +277,8 @@ class _ReelsPageState extends State<ReelsPage> with WidgetsBindingObserver {
                 children: [
                   if (!widget.showBottomNav)
                     IconButton(
-                      icon: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 28),
+                      icon: const Icon(Icons.arrow_back_rounded,
+                          color: Colors.white, size: 28),
                       onPressed: () => Navigator.pop(context),
                       style: IconButton.styleFrom(
                         backgroundColor: Colors.black26,
@@ -325,32 +328,32 @@ class _ReelsPageState extends State<ReelsPage> with WidgetsBindingObserver {
         ],
       ),
       bottomNavigationBar: widget.showBottomNav
-        ? MegaBottomNav(
-            currentIndex: 1,
-            onTap: (i) {
-              SystemChrome.setEnabledSystemUIMode(
-                SystemUiMode.manual,
-                overlays: SystemUiOverlay.values,
-              );
-              switch (i) {
-                case 0:
-                  Navigator.pushReplacementNamed(context, '/home');
-                  break;
-                case 1:
-                  break;
-                case 2:
-                  Navigator.pushReplacementNamed(context, '/post');
-                  break;
-                case 3:
-                  Navigator.pushReplacementNamed(context, '/cart');
-                  break;
-                case 4:
-                  Navigator.pushReplacementNamed(context, '/profile');
-                  break;
-              }
-            },
-          )
-        : null,
+          ? MegaBottomNav(
+              currentIndex: 1,
+              onTap: (i) {
+                SystemChrome.setEnabledSystemUIMode(
+                  SystemUiMode.manual,
+                  overlays: SystemUiOverlay.values,
+                );
+                switch (i) {
+                  case 0:
+                    Navigator.pushReplacementNamed(context, '/home');
+                    break;
+                  case 1:
+                    break;
+                  case 2:
+                    Navigator.pushReplacementNamed(context, '/post');
+                    break;
+                  case 3:
+                    Navigator.pushReplacementNamed(context, '/cart');
+                    break;
+                  case 4:
+                    Navigator.pushReplacementNamed(context, '/profile');
+                    break;
+                }
+              },
+            )
+          : null,
     );
   }
 
@@ -398,8 +401,6 @@ class _ReelsPageState extends State<ReelsPage> with WidgetsBindingObserver {
 }
 
 // ── Single Reel Item ──────────────────────────────────────────────────────────
-
-
 
 class _ReelItem extends StatefulWidget {
   final Reel reel;
